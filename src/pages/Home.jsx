@@ -8,15 +8,10 @@ import Testimonials from '../components/Testimonials';
 import NewsletterCTA from '../components/NewsletterCTA';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import useGsapReveal from '../hooks/useGsapReveal';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const Home = () => {
-    const packagesHeadingRef = useGsapReveal('fadeUp', { duration: 0.8 });
-    const viewAllRef = useGsapReveal('scaleIn', { delay: 0.2 });
+    const packagesHeadingRef = useRef(null);
+    const viewAllRef = useRef(null);
 
     return (
         <>

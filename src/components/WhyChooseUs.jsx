@@ -1,48 +1,47 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { FaCheckCircle, FaHeadset, FaMapMarkedAlt, FaUsers } from 'react-icons/fa';
-import useGsapReveal from '../hooks/useGsapReveal';
 
 const WhyChooseUs = () => {
-    const headingRef = useGsapReveal('fadeUp', { duration: 0.8 });
-    const gridRef = useGsapReveal('staggerUp', { stagger: 0.12, start: 'top 80%' });
+    const headingRef = useRef(null);
+    const gridRef = useRef(null);
 
     const features = [
         {
             id: 1,
-            icon: <FaCheckCircle className="text-5xl text-india-saffron-500" />,
+            icon: <FaCheckCircle className="text-5xl text-brand-primary" />,
             title: 'Best Price Guarantee',
             description: 'We offer the most competitive prices for all our tour packages without compromising quality.',
         },
         {
             id: 2,
-            icon: <FaHeadset className="text-5xl text-india-saffron-500" />,
+            icon: <FaHeadset className="text-5xl text-brand-primary" />,
             title: '24/7 Support',
             description: 'Our dedicated team is available round the clock to assist you throughout your journey.',
         },
         {
             id: 3,
-            icon: <FaMapMarkedAlt className="text-5xl text-india-saffron-500" />,
+            icon: <FaMapMarkedAlt className="text-5xl text-brand-primary" />,
             title: 'Custom Itineraries',
             description: 'Personalized travel plans tailored to your preferences and requirements.',
         },
         {
             id: 4,
-            icon: <FaUsers className="text-5xl text-india-saffron-500" />,
+            icon: <FaUsers className="text-5xl text-brand-primary" />,
             title: 'Trusted by 10,000+ Travelers',
             description: 'Join thousands of satisfied travelers who have experienced India with us.',
         },
     ];
 
     return (
-        <section id="about" className="py-20 bg-white">
+        <section id="about" className="py-20 bg-brand-bg">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
                 <div ref={headingRef} className="text-center mb-16">
-                    <h2 className="text-4xl md:text-5xl font-bold text-india-blue-800 mb-4">
+                    <h2 className="text-4xl md:text-5xl font-bold text-brand-text mb-4">
                         Why Choose Us
                     </h2>
-                    <p className="text-xl text-gray-600 max-w-2xl mx-auto">
+                    <p className="text-xl text-brand-muted max-w-2xl mx-auto">
                         Your trusted partner for unforgettable journeys across India
                     </p>
                 </div>
@@ -53,7 +52,7 @@ const WhyChooseUs = () => {
                         <motion.div
                             key={feature.id}
                             whileHover={{ y: -5 }}
-                            className="bg-gradient-to-br from-white to-gray-50 p-8 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 text-center group"
+                            className="bg-brand-card p-8 rounded-2xl shadow-sm hover:shadow-md border border-brand-border transition-all duration-300 text-center group"
                         >
                             <motion.div
                                 whileHover={{ scale: 1.1, rotate: 5 }}
@@ -62,16 +61,17 @@ const WhyChooseUs = () => {
                             >
                                 {feature.icon}
                             </motion.div>
-                            <h3 className="text-xl font-bold text-india-blue-800 mb-3 group-hover:text-india-blue-600 transition-colors">
+                            <h3 className="text-lg font-bold text-brand-text mb-3 group-hover:text-brand-primary transition-colors">
                                 {feature.title}
                             </h3>
-                            <p className="text-gray-600">{feature.description}</p>
+                            <p className="text-brand-muted text-sm leading-relaxed">{feature.description}</p>
                         </motion.div>
                     ))}
                 </div>
             </div>
         </section>
     );
+
 };
 
 export default WhyChooseUs;

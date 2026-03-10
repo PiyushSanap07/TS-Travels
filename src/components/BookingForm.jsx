@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaMapMarkerAlt, FaCalendarAlt, FaCar, FaUsers, FaExchangeAlt, FaWhatsapp, FaPhoneAlt, FaSuitcaseRolling, FaRoute, FaSearch, FaChevronDown } from 'react-icons/fa';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
-import useGsapReveal from '../hooks/useGsapReveal';
 
 // ===== Custom Dropdown Component =====
 const CityDropdown = ({ label, icon, iconBg, iconColor, value, onChange, cities, placeholder, disabledValues = [] }) => {
@@ -216,8 +215,8 @@ const BookingForm = () => {
         passengers: '1',
     });
 
-    const headingRef = useGsapReveal('fadeUp', { duration: 0.8 });
-    const formRef = useGsapReveal('scaleIn', { delay: 0.2 });
+    const headingRef = useRef(null);
+    const formRef = useRef(null);
 
     const cabTypes = [
         { value: 'hatchback', label: 'Hatchback', icon: '🚗', price: '₹9', seats: '4 seats', color: '#10B981' },

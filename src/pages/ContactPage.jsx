@@ -1,59 +1,14 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import ContactForm from '../components/ContactForm';
 import { motion } from 'framer-motion';
 import { FaPhone, FaEnvelope, FaMapMarkerAlt, FaClock } from 'react-icons/fa';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import useGsapReveal from '../hooks/useGsapReveal';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const ContactPage = () => {
-    const headerRef = useGsapReveal('fadeUp', { duration: 0.8, start: 'top 90%' });
-    const cardsRef = useGsapReveal('staggerUp', { stagger: 0.1, start: 'top 80%' });
-    const reachHeadingRef = useGsapReveal('fadeUp', { duration: 0.8 });
+    const headerRef = useRef(null);
+    const cardsRef = useRef(null);
+    const reachHeadingRef = useRef(null);
     const mapRef = useRef(null);
     const directionsRef = useRef(null);
-
-    // GSAP fade left/right for map and directions
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            if (mapRef.current) {
-                gsap.fromTo(mapRef.current, {
-                    opacity: 0,
-                    x: -60,
-                }, {
-                    opacity: 1,
-                    x: 0,
-                    duration: 1,
-                    ease: 'power3.out',
-                    scrollTrigger: {
-                        trigger: mapRef.current,
-                        start: 'top 80%',
-                        toggleActions: 'play none none none',
-                    },
-                });
-            }
-            if (directionsRef.current) {
-                gsap.fromTo(directionsRef.current, {
-                    opacity: 0,
-                    x: 60,
-                }, {
-                    opacity: 1,
-                    x: 0,
-                    duration: 1,
-                    ease: 'power3.out',
-                    scrollTrigger: {
-                        trigger: directionsRef.current,
-                        start: 'top 80%',
-                        toggleActions: 'play none none none',
-                    },
-                });
-            }
-        });
-
-        return () => ctx.revert();
-    }, []);
 
     return (
         <div>
@@ -82,7 +37,7 @@ const ContactPage = () => {
                     <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                         {[
                             { icon: <FaPhone className="text-3xl" />, title: 'Phone', info: '+91 98765 43210', subtitle: 'Mon-Sat 9am-8pm' },
-                            { icon: <FaEnvelope className="text-3xl" />, title: 'Email', info: 'info@xyztours.com', subtitle: 'Online support' },
+                            { icon: <FaEnvelope className="text-3xl" />, title: 'Email', info: 'info@tstravels.com', subtitle: 'Online support' },
                             { icon: <FaMapMarkerAlt className="text-3xl" />, title: 'Address', info: 'Mumbai, Maharashtra', subtitle: 'Visit our office' },
                             { icon: <FaClock className="text-3xl" />, title: 'Working Hours', info: '9:00 AM - 8:00 PM', subtitle: 'Mon to Saturday' },
                         ].map((item, index) => (
@@ -129,7 +84,7 @@ const ContactPage = () => {
                                 allowFullScreen=""
                                 loading="lazy"
                                 referrerPolicy="no-referrer-when-downgrade"
-                                title="XYZ Tours Location"
+                                title="TS Travels Location"
                             />
                         </div>
 

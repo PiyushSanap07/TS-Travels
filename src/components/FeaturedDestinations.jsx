@@ -93,8 +93,8 @@ const FeaturedDestinations = () => {
         };
     }, [isPaused]);
 
-    const headerRef = useGsapReveal('fadeUp', { duration: 0.6 });
-    const carouselRef = useGsapReveal('fadeUp', { duration: 0.8 });
+    const headerRef = useRef(null);
+    const carouselRef = useRef(null);
 
     return (
         <section className="py-20 bg-gradient-to-b from-white to-gray-50 overflow-hidden">

@@ -23,7 +23,7 @@ const TestimonialsPage = () => {
                             What Our Travelers Say
                         </h1>
                         <p className="text-xl md:text-2xl text-gray-100 max-w-3xl mx-auto">
-                            Real experiences from real  travelers who've journeyed with XYZ Tours
+                            Real experiences from real  travelers who've journeyed with TS Travels
                         </p>
                     </motion.div>
                 </div>

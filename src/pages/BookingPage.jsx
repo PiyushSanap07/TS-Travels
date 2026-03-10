@@ -1,8 +1,4 @@
 import React, { lazy, Suspense, useEffect } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
 
 // Lazy load all booking page components
 const BookingForm = lazy(() => import('../components/BookingForm'));
@@ -22,9 +18,6 @@ const SectionLoader = () => (
 const BookingPage = () => {
     useEffect(() => {
         window.scrollTo(0, 0);
-        // Refresh ScrollTrigger after lazy components mount
-        const timer = setTimeout(() => ScrollTrigger.refresh(), 300);
-        return () => clearTimeout(timer);
     }, []);
 
     return (

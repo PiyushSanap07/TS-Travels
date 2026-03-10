@@ -1,16 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { FaClock, FaRoad, FaArrowRight, FaRoute } from 'react-icons/fa';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import useGsapReveal from '../hooks/useGsapReveal';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const PopularRoutes = () => {
-    const headingRef = useGsapReveal('fadeUp', { duration: 0.8 });
-    const badgeRef = useGsapReveal('scaleIn', { delay: 0.1, duration: 0.6 });
-    const gridRef = useRef(null);
+    const headingRef = useRef(null);
+    const badgeRef = useRef(null);
 
     const routes = [
         {
@@ -75,57 +69,24 @@ const PopularRoutes = () => {
         },
     ];
 
-    // GSAP stagger cards with 3D rotateIn effect
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            if (gridRef.current) {
-                const cards = gridRef.current.querySelectorAll('.route-card');
-                gsap.fromTo(cards, {
-                    opacity: 0,
-                    y: 80,
-                    rotateX: -10,
-                    scale: 0.9,
-                    transformOrigin: '50% 100%',
-                }, {
-                    opacity: 1,
-                    y: 0,
-                    rotateX: 0,
-                    scale: 1,
-                    duration: 0.7,
-                    ease: 'power3.out',
-                    stagger: 0.12,
-                    force3D: true,
-                    scrollTrigger: {
-                        trigger: gridRef.current,
-                        start: 'top 85%',
-                        toggleActions: 'play none none none',
-                    },
-                });
-            }
-        });
-        return () => ctx.revert();
-    }, []);
 
     return (
-        <section className="py-20 bg-gradient-to-b from-gray-50 to-white">
+        <section className="py-20 bg-brand-bg">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Heading */}
-                <div className="text-center mb-14">
-                    <div ref={badgeRef} className="inline-flex items-center gap-2 bg-india-blue-50 text-india-blue-600 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border border-india-blue-100">
-                        <FaRoute className="text-xs" /> Popular Routes
+                {/* Section Header */}
+                <div className="text-center mb-12">
+                    <div ref={badgeRef} className="inline-flex items-center gap-2 bg-brand-primary-light text-brand-primary px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border border-brand-primary/20">
+                        <FaRoute className="text-xs" />
+                        Popular Routes
                     </div>
-                    <div ref={headingRef}>
-                        <h2 className="text-4xl md:text-5xl font-bold text-india-blue-800 mb-3">
-                            Popular Outstation Routes
-                        </h2>
-                        <p className="text-base text-gray-500 max-w-lg mx-auto">
-                            Most booked cab routes with transparent pricing and comfortable rides
-                        </p>
-                    </div>
+                    <h2 ref={headingRef} className="text-4xl md:text-5xl font-bold text-brand-text mb-4">Explore by Route</h2>
+                    <p className="text-xl text-brand-muted max-w-2xl mx-auto">
+                        Choose from our most popular travel circuits across India
+                    </p>
                 </div>
 
                 {/* Routes Grid */}
-                <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {routes.map((route, i) => (
                         <motion.div
                             key={i}

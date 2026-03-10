@@ -1,57 +1,11 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
 import WhyChooseUs from '../components/WhyChooseUs';
 import Statistics from '../components/Statistics';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import useGsapReveal from '../hooks/useGsapReveal';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const AboutPage = () => {
-    const headerRef = useGsapReveal('fadeUp', { duration: 0.8, start: 'top 90%' });
+    const headerRef = useRef(null);
     const storyRef = useRef(null);
     const missionRef = useRef(null);
-
-    // GSAP alternating fade left/right for story sections
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            if (storyRef.current) {
-                gsap.fromTo(storyRef.current, {
-                    opacity: 0,
-                    x: -60,
-                }, {
-                    opacity: 1,
-                    x: 0,
-                    duration: 1,
-                    ease: 'power3.out',
-                    scrollTrigger: {
-                        trigger: storyRef.current,
-                        start: 'top 80%',
-                        toggleActions: 'play none none none',
-                    },
-                });
-            }
-
-            if (missionRef.current) {
-                gsap.fromTo(missionRef.current, {
-                    opacity: 0,
-                    x: 60,
-                }, {
-                    opacity: 1,
-                    x: 0,
-                    duration: 1,
-                    ease: 'power3.out',
-                    scrollTrigger: {
-                        trigger: missionRef.current,
-                        start: 'top 80%',
-                        toggleActions: 'play none none none',
-                    },
-                });
-            }
-        });
-
-        return () => ctx.revert();
-    }, []);
 
     return (
         <div>
@@ -65,7 +19,7 @@ const AboutPage = () => {
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-[5]">
                     <div ref={headerRef} className="text-center text-white">
                         <h1 className="text-5xl md:text-6xl font-bold mb-4">
-                            About XYZ Tours
+                            About TS Travels
                         </h1>
                         <p className="text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto">
                             Your trusted partner for unforgettable journeys across India
@@ -81,7 +35,7 @@ const AboutPage = () => {
                         <div ref={storyRef}>
                             <h2 className="text-3xl font-bold text-india-blue-800 mb-6">Our Story</h2>
                             <p className="text-gray-700 text-lg leading-relaxed mb-6">
-                                At XYZ Tours, we believe that travel is more than just visiting new places—it's about creating lasting memories,
+                                At TS Travels, we believe that travel is more than just visiting new places—it's about creating lasting memories,
                                 experiencing diverse cultures, and discovering the extraordinary beauty that India has to offer.
                             </p>
                             <p className="text-gray-700 text-lg leading-relaxed mb-6">

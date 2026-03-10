@@ -1,18 +1,12 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaCheck, FaChevronDown, FaRupeeSign } from 'react-icons/fa';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import useGsapReveal from '../hooks/useGsapReveal';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const PricingTable = () => {
     const [expandedRow, setExpandedRow] = useState(1);
-    const headingRef = useGsapReveal('fadeUp', { duration: 0.8 });
-    const badgeRef = useGsapReveal('scaleIn', { delay: 0.1, duration: 0.6 });
-    const rowsRef = useRef(null);
-    const taxRef = useGsapReveal('clipReveal', { delay: 0.3, duration: 1 });
+    const headingRef = useRef(null);
+    const badgeRef = useRef(null);
+    const taxRef = useRef(null);
 
     const vehicles = [
         {
@@ -89,54 +83,25 @@ const PricingTable = () => {
 
     const vehicleHeaders = ['🚗 Hatch', '🚙 Sedan', '🚙 SUV', '🚐 Tempo', '🚌 Coach'];
 
-    // GSAP stagger pricing rows with slide-in
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            if (rowsRef.current) {
-                const rows = rowsRef.current.querySelectorAll('.pricing-row');
-                gsap.fromTo(rows, {
-                    opacity: 0,
-                    x: -60,
-                    scale: 0.97,
-                }, {
-                    opacity: 1,
-                    x: 0,
-                    scale: 1,
-                    duration: 0.6,
-                    ease: 'power3.out',
-                    stagger: 0.1,
-                    force3D: true,
-                    scrollTrigger: {
-                        trigger: rowsRef.current,
-                        start: 'top 85%',
-                        toggleActions: 'play none none none',
-                    },
-                });
-            }
-        });
-        return () => ctx.revert();
-    }, []);
 
     return (
-        <section className="py-20 bg-gradient-to-b from-white to-gray-50">
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Heading */}
-                <div className="text-center mb-14">
-                    <div ref={badgeRef} className="inline-flex items-center gap-2 bg-green-50 text-green-600 px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border border-green-100">
+        <section className="py-20 bg-brand-card">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                {/* Section Header */}
+                <div className="text-center mb-12">
+                    <div ref={badgeRef} className="inline-flex items-center gap-2 bg-brand-primary-light text-brand-primary px-4 py-1.5 rounded-full text-sm font-semibold mb-4 border border-brand-primary/20">
                         <FaRupeeSign className="text-xs" /> Transparent Pricing
                     </div>
-                    <div ref={headingRef}>
-                        <h2 className="text-4xl md:text-5xl font-bold text-india-blue-800 mb-3">
-                            No Hidden Charges
-                        </h2>
-                        <p className="text-base text-gray-500 max-w-lg mx-auto">
-                            Clear, upfront pricing — pay only for what you ride
-                        </p>
-                    </div>
+                    <h2 ref={headingRef} className="text-4xl md:text-5xl font-bold text-brand-text mb-4">
+                        Vehicle Pricing
+                    </h2>
+                    <p className="text-xl text-brand-muted max-w-2xl mx-auto">
+                        Honest, upfront pricing with no hidden fees
+                    </p>
                 </div>
 
                 {/* ===== PRICING ROWS ===== */}
-                <div ref={rowsRef} className="space-y-3 mb-16">
+                <div className="space-y-3 mb-16">
                     {vehicles.map((vehicle, i) => (
                         <div key={i} className="pricing-row relative">
                             {/* Main row */}
@@ -144,8 +109,8 @@ const PricingTable = () => {
                                 whileHover={{ x: 4 }}
                                 onClick={() => setExpandedRow(expandedRow === i ? null : i)}
                                 className={`flex items-center gap-4 md:gap-6 p-4 md:p-5 rounded-2xl cursor-pointer transition-all duration-300 border-2 ${expandedRow === i
-                                        ? 'border-india-blue-200 bg-white shadow-lg'
-                                        : 'border-transparent bg-white shadow-sm hover:shadow-md hover:border-gray-100'
+                                    ? 'border-india-blue-200 bg-white shadow-lg'
+                                    : 'border-transparent bg-white shadow-sm hover:shadow-md hover:border-gray-100'
                                     }`}
                             >
                                 {/* Icon + Name */}

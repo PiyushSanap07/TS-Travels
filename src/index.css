@@ -2,33 +2,58 @@
 @import "tailwindcss";
 
 @theme {
-  /* Custom Colors - India Blue */
-  --color-india-blue-50: #e6f0ff;
-  --color-india-blue-100: #b3d4ff;
-  --color-india-blue-200: #80b8ff;
-  --color-india-blue-300: #4d9cff;
-  --color-india-blue-400: #1a7fff;
-  --color-india-blue-500: #0056d6;
-  --color-india-blue-600: #004db3;
-  --color-india-blue-700: #003d8f;
-  --color-india-blue-800: #002d6b;
-  --color-india-blue-900: #001d47;
+  /* ── Travel Nature Palette ── */
+  --color-brand-bg: #F4F6F5;
+  /* soft off-white bg                */
+  --color-brand-card: #FFFFFF;
+  /* white card surfaces              */
+  --color-brand-primary: #156879;
+  /* deep teal — primary CTA          */
+  --color-brand-primary-dark: #0E4F5C;
+  /* deeper teal hover                */
+  --color-brand-primary-light: #E0F2F4;
+  /* light teal tint for badges       */
+  --color-brand-accent: #C5D033;
+  /* lime green — highlights/badges   */
+  --color-brand-text: #0B2027;
+  /* dark charcoal — headings/body    */
+  --color-brand-muted: #6B8F71;
+  /* sage green — secondary text      */
+  --color-brand-border: #DCE1EB;
+  /* silver gray — borders            */
+  --color-brand-footer: #0B2027;
+  /* dark charcoal footer             */
+  --color-brand-sage: #6B8F71;
+  /* sage green — decorative          */
 
-  /* Custom Colors - India Saffron */
-  --color-india-saffron-50: #fff5e6;
-  --color-india-saffron-100: #ffe0b3;
-  --color-india-saffron-200: #ffcc80;
-  --color-india-saffron-300: #ffb84d;
-  --color-india-saffron-400: #ffa31a;
-  --color-india-saffron-500: #ff8f00;
-  --color-india-saffron-600: #e68000;
-  --color-india-saffron-700: #cc7000;
-  --color-india-saffron-800: #b36100;
-  --color-india-saffron-900: #995200;
+  /* India blue → teal family */
+  --color-india-blue-50: #E0F2F4;
+  --color-india-blue-100: #B3E0E6;
+  --color-india-blue-200: #80CBD5;
+  --color-india-blue-300: #4DB5C3;
+  --color-india-blue-400: #26A0B3;
+  --color-india-blue-500: #156879;
+  --color-india-blue-600: #0E4F5C;
+  --color-india-blue-700: #0A3A44;
+  --color-india-blue-800: #06272F;
+  --color-india-blue-900: #0B2027;
+
+  /* Saffron → lime/green family */
+  --color-india-saffron-50: #F7FAE0;
+  --color-india-saffron-100: #ECF2B3;
+  --color-india-saffron-200: #DCEA7F;
+  --color-india-saffron-300: #CDDF4D;
+  --color-india-saffron-400: #C5D033;
+  --color-india-saffron-500: #AEBA1E;
+  --color-india-saffron-600: #8C9818;
+  --color-india-saffron-700: #6B8F71;
+  --color-india-saffron-800: #4E6852;
+  --color-india-saffron-900: #333F34;
 
   /* Custom Font Family */
   --font-sans: 'Inter', system-ui, sans-serif;
 }
+
 
 * {
   scroll-behavior: smooth;
@@ -36,6 +61,8 @@
 
 body {
   font-family: var(--font-sans);
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -132,4 +159,45 @@ body {
 
 .react-datepicker-wrapper {
   width: 100% !important;
+}
+
+/* ===== Scroll Reveal Animations ===== */
+.scroll-reveal {
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+
+.reveal-fade-up {
+  opacity: 0;
+  transform: translateY(50px);
+}
+
+.reveal-fade-down {
+  opacity: 0;
+  transform: translateY(-50px);
+}
+
+.reveal-fade-left {
+  opacity: 0;
+  transform: translateX(-60px);
+}
+
+.reveal-fade-right {
+  opacity: 0;
+  transform: translateX(60px);
+}
+
+.reveal-scale-in {
+  opacity: 0;
+  transform: scale(0.85);
+}
+
+.reveal-clip {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.scroll-reveal.is-revealed {
+  opacity: 1 !important;
+  transform: none !important;
 }

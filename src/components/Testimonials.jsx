@@ -1,18 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { FaQuoteLeft, FaStar } from 'react-icons/fa';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import useGsapReveal from '../hooks/useGsapReveal';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const Testimonials = ({ preview = false }) => {
     const [isPaused, setIsPaused] = useState(false);
     const scrollRef = useRef(null);
     const sectionRef = useRef(null);
-    const headingRef = useGsapReveal('fadeUp', { duration: 0.8 });
-    const statsRef = useGsapReveal('staggerUp', { stagger: 0.1, start: 'top 80%' });
+    const headingRef = useRef(null);
+    const statsRef = useRef(null);
     const carouselRef = useRef(null);
 
     const testimonials = [
@@ -136,28 +131,6 @@ const Testimonials = ({ preview = false }) => {
         };
     }, [isPaused]);
 
-    // GSAP: clip-path reveal for carousel
-    useEffect(() => {
-        if (!carouselRef.current) return;
-        const ctx = gsap.context(() => {
-            gsap.fromTo(carouselRef.current, {
-                clipPath: 'polygon(0 0, 0 0, 0 100%, 0 100%)',
-                opacity: 0,
-            }, {
-                clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
-                opacity: 1,
-                duration: 1.4,
-                ease: 'power4.inOut',
-                scrollTrigger: {
-                    trigger: carouselRef.current,
-                    start: 'top 85%',
-                    toggleActions: 'play none none none',
-                },
-            });
-        }, sectionRef);
-
-        return () => ctx.revert();
-    }, []);
 
     return (
         <section ref={sectionRef} className="py-20 bg-gradient-to-b from-gray-50 to-white overflow-hidden">

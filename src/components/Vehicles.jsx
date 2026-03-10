@@ -1,27 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaUsers, FaSuitcase, FaSnowflake, FaWifi, FaBolt, FaCoffee } from 'react-icons/fa';
-import { fetchVehicles } from '../services/api';
 
 const Vehicles = () => {
     const [filter, setFilter] = useState('all');
-    const [vehicles, setVehicles] = useState([]);
-
-    useEffect(() => {
-        fetchVehicles()
-            .then(data => {
-                // Enrich with display defaults since DB only stores basics
-                setVehicles(data.filter(v => v.status !== 'maintenance').map(v => ({
-                    ...v,
-                    bestFor: [],
-                    amenities: ['AC', 'Music System', 'Comfortable Seats'],
-                    icon: v.category === 'small' ? '🚗' : v.category === 'family' ? '🚙' : v.category === 'group' ? '🚐' : '🚌',
-                    routes: [],
-                })));
-            })
-            .catch(() => { });
-    }, []);
-
+    const [vehicles] = useState([
+        { id: 1, name: 'Swift Dzire', category: 'small', capacity: 4, luggage: 2, price: 12, priceUnit: '/km', icon: '🚗', image: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=600', amenities: ['AC', 'Music System', 'Comfortable Seats'], bestFor: ['Couples', 'Short trips'], routes: ['Delhi–Agra', 'Jaipur–Jodhpur'], status: 'active' },
+        { id: 2, name: 'Toyota Innova', category: 'family', capacity: 7, luggage: 4, price: 18, priceUnit: '/km', icon: '🚙', image: 'https://images.unsplash.com/photo-1503376780353-7e6692767b70?q=80&w=600', amenities: ['AC', 'WiFi', 'Charging Points', 'Music System'], bestFor: ['Families', 'Groups'], routes: ['Mumbai–Pune', 'Delhi–Haridwar'], status: 'active' },
+        { id: 3, name: 'Mahindra Scorpio', category: 'family', capacity: 7, luggage: 4, price: 20, priceUnit: '/km', icon: '🚙', image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?q=80&w=600', amenities: ['AC', '4WD', 'Music System', 'Comfortable Seats'], bestFor: ['Mountain trips', 'Families'], routes: ['Manali–Leh', 'Darjeeling'], status: 'active' },
+        { id: 4, name: 'Tempo Traveller', category: 'group', capacity: 12, luggage: 8, price: 25, priceUnit: '/km', icon: '🚐', image: 'https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?q=80&w=600', amenities: ['AC', 'Push-back Seats', 'Music System', 'Charging Points'], bestFor: ['Groups', 'Corporate'], routes: ['Rajasthan Circuit', 'South India'], status: 'active' },
+        { id: 5, name: 'Volvo Bus', category: 'large', capacity: 40, luggage: 20, price: 45, priceUnit: '/km', icon: '🚌', image: 'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?q=80&w=600', amenities: ['AC', 'Sleeper Berths', 'WiFi', 'Entertainment'], bestFor: ['Large groups', 'Pilgrimages'], routes: ['Delhi–Mumbai', 'Chennai–Bengaluru'], status: 'active' },
+        { id: 6, name: 'Luxury Sedan', category: 'small', capacity: 4, luggage: 3, price: 22, priceUnit: '/km', icon: '🚗', image: 'https://images.unsplash.com/photo-1621993202316-5b34a2dcc7a0?q=80&w=600', amenities: ['AC', 'WiFi', 'Charging Points', 'Premium Audio'], bestFor: ['Business', 'Honeymoon'], routes: ['Airport transfers', 'City tours'], status: 'active' },
+    ]);
 
     const filters = [
         { name: 'All Vehicles', value: 'all' },
@@ -33,20 +23,15 @@ const Vehicles = () => {
 
     const filteredVehicles = filter === 'all' ? vehicles : vehicles.filter(v => v.category === filter);
 
-
-    const headerRef = useGsapReveal('fadeUp', { duration: 0.8 });
-    const filtersRef = useGsapReveal('fadeUp', { delay: 0.2 });
-    const gridRef = useGsapReveal('staggerUp', { children: true, delay: 0.1 });
-    const infoRef = useGsapReveal('scaleIn', { delay: 0.3 });
+    const headerRef = useRef(null);
+    const filtersRef = useRef(null);
+    const infoRef = useRef(null);
 
     return (
         <section id="vehicles" className="py-20 bg-gradient-to-b from-white via-gray-50 to-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
-                <div
-                    ref={headerRef}
-                    className="text-center mb-16"
-                >
+                <div ref={headerRef} className="text-center mb-16">
                     <h2 className="text-4xl md:text-5xl font-bold text-india-blue-800 mb-4">
                         Choose Your Perfect Ride
                         <span className="block text-2xl md:text-3xl text-india-saffron-600 mt-2">
@@ -59,10 +44,7 @@ const Vehicles = () => {
                 </div>
 
                 {/* Filter Buttons */}
-                <div
-                    ref={filtersRef}
-                    className="flex flex-wrap justify-center gap-4 mb-16"
-                >
+                <div ref={filtersRef} className="flex flex-wrap justify-center gap-4 mb-16">
                     {filters.map((item) => (
                         <motion.button
                             key={item.value}
@@ -80,14 +62,10 @@ const Vehicles = () => {
                 </div>
 
                 {/* Vehicles Grid */}
-                <div ref={gridRef} className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     {filteredVehicles.map((vehicle, index) => (
-                        <div
+                        <motion.div
                             key={vehicle.id}
-                            initial={{ opacity: 0, y: 50 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
                             whileHover={{ y: -10 }}
                             className="bg-white rounded-3xl overflow-hidden shadow-xl hover:shadow-2xl transition-all duration-500 group"
                         >
@@ -153,32 +131,19 @@ const Vehicles = () => {
                                 </div>
 
                                 {/* Best For */}
-                                <div className="mb-6">
-                                    <h4 className="text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">Best For</h4>
-                                    <ul className="space-y-2">
-                                        {vehicle.bestFor.map((purpose, i) => (
-                                            <li key={i} className="flex items-center text-gray-600 text-sm">
-                                                <span className="w-1.5 h-1.5 bg-india-saffron-500 rounded-full mr-2"></span>
-                                                {purpose}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                </div>
-
-                                {/* Popular Routes */}
-                                <div className="mb-6">
-                                    <h4 className="text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">Popular Routes</h4>
-                                    <div className="flex flex-wrap gap-2">
-                                        {vehicle.routes.map((route, i) => (
-                                            <span
-                                                key={i}
-                                                className="text-xs text-gray-600 bg-gray-100 px-3 py-1 rounded-full"
-                                            >
-                                                {route}
-                                            </span>
-                                        ))}
+                                {vehicle.bestFor.length > 0 && (
+                                    <div className="mb-6">
+                                        <h4 className="text-sm font-bold text-gray-700 mb-3 uppercase tracking-wide">Best For</h4>
+                                        <ul className="space-y-2">
+                                            {vehicle.bestFor.map((purpose, i) => (
+                                                <li key={i} className="flex items-center text-gray-600 text-sm">
+                                                    <span className="w-1.5 h-1.5 bg-india-saffron-500 rounded-full mr-2"></span>
+                                                    {purpose}
+                                                </li>
+                                            ))}
+                                        </ul>
                                     </div>
-                                </div>
+                                )}
 
                                 {/* Book Button */}
                                 <motion.button
@@ -189,15 +154,12 @@ const Vehicles = () => {
                                     Get Quote for {vehicle.name}
                                 </motion.button>
                             </div>
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
 
                 {/* Info Section */}
-                <div
-                    ref={infoRef}
-                    className="mt-20 bg-gradient-to-br from-india-blue-50 to-india-saffron-50 rounded-3xl p-8 md:p-12"
-                >
+                <div ref={infoRef} className="mt-20 bg-gradient-to-br from-india-blue-50 to-india-saffron-50 rounded-3xl p-8 md:p-12">
                     <h3 className="text-3xl font-bold text-india-blue-800 mb-6 text-center">
                         Why Choose Our Vehicles?
                     </h3>

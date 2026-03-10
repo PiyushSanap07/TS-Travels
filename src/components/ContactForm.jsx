@@ -1,11 +1,6 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FaUser, FaEnvelope, FaPhone, FaCommentDots } from 'react-icons/fa';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import useGsapReveal from '../hooks/useGsapReveal';
-
-gsap.registerPlugin(ScrollTrigger);
 
 const ContactForm = () => {
     const [formData, setFormData] = useState({
@@ -17,8 +12,7 @@ const ContactForm = () => {
     });
 
     const [errors, setErrors] = useState({});
-    const headingRef = useGsapReveal('fadeUp', { duration: 0.8 });
-    const sectionRef = useRef(null);
+    const headingRef = useRef(null);
     const infoRef = useRef(null);
     const formRef = useRef(null);
 
@@ -93,62 +87,17 @@ const ContactForm = () => {
         }
     };
 
-    // GSAP fade left/right for info panel and form
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            if (infoRef.current) {
-                gsap.fromTo(infoRef.current, {
-                    opacity: 0,
-                    x: -60,
-                }, {
-                    opacity: 1,
-                    x: 0,
-                    duration: 1,
-                    ease: 'power3.out',
-                    scrollTrigger: {
-                        trigger: infoRef.current,
-                        start: 'top 80%',
-                        toggleActions: 'play none none none',
-                    },
-                });
-            }
-
-            if (formRef.current) {
-                // Stagger form fields
-                const fields = formRef.current.querySelectorAll('.form-field');
-                gsap.fromTo(fields, {
-                    opacity: 0,
-                    y: 30,
-                    x: 20,
-                }, {
-                    opacity: 1,
-                    y: 0,
-                    x: 0,
-                    duration: 0.6,
-                    ease: 'power3.out',
-                    stagger: 0.1,
-                    scrollTrigger: {
-                        trigger: formRef.current,
-                        start: 'top 80%',
-                        toggleActions: 'play none none none',
-                    },
-                });
-            }
-        }, sectionRef);
-
-        return () => ctx.revert();
-    }, []);
 
     return (
-        <section ref={sectionRef} id="contact" className="py-20 bg-gradient-to-br from-india-blue-50 to-white">
+        <section id="contact" className="py-20 bg-brand-card">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
                 <div ref={headingRef} className="text-center mb-16">
-                    <h2 className="text-4xl md:text-5xl font-bold text-india-blue-800 mb-4">
-                        Plan Your Journey
+                    <h2 className="text-4xl md:text-5xl font-bold text-brand-text mb-4">
+                        Get In Touch
                     </h2>
-                    <p className="text-xl text-gray-600 max-w-2xl mx-auto">
-                        Get in touch with us to create your perfect Indian adventure
+                    <p className="text-xl text-brand-muted max-w-2xl mx-auto">
+                        Have questions about our packages? We'd love to help!
                     </p>
                 </div>
 

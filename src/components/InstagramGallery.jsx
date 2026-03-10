@@ -1,12 +1,11 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion } from 'framer-motion';
 import { FaHeart, FaMapMarkerAlt } from 'react-icons/fa';
-import useGsapReveal from '../hooks/useGsapReveal';
 
 const InstagramGallery = () => {
-    const headingRef = useGsapReveal('fadeUp', { duration: 0.8 });
-    const gridRef = useGsapReveal('staggerScale', { stagger: 0.08, start: 'top 80%' });
-    const ctaRef = useGsapReveal('scaleIn', { delay: 0.3 });
+    const headingRef = useRef(null);
+    const gridRef = useRef(null);
+    const ctaRef = useRef(null);
 
     const photos = [
         {
@@ -66,7 +65,7 @@ const InstagramGallery = () => {
                     <h2 className="text-4xl md:text-5xl font-bold text-india-blue-800 mb-4">
                         Travel Gallery
                     </h2>
-                    <p className="text-xl text-gray-600">Follow our adventures @xyztours</p>
+                    <p className="text-xl text-gray-600">Follow our adventures @tstravels</p>
                 </div>
 
                 <div ref={gridRef} className="grid grid-cols-2 md:grid-cols-4 gap-4">
